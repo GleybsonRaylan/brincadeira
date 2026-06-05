@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { WHEEL } from "@/lib/rewards";
 
 const SLICE_COLORS = [
-  "oklch(0.55 0.24 18)",   // red
-  "oklch(0.32 0.12 10)",   // wine
-  "oklch(0.72 0.18 5)",    // rose
-  "oklch(0.42 0.18 12)",   // deep red
+  "oklch(0.55 0.24 18)", // red
+  "oklch(0.32 0.12 10)", // wine
+  "oklch(0.72 0.18 5)", // rose
+  "oklch(0.42 0.18 12)", // deep red
 ];
 
 type Props = {
@@ -45,7 +45,10 @@ export function Roulette({ spinning, targetIndex, onRest }: Props) {
         className="absolute inset-0 rounded-full p-[6px]"
         style={{ background: "var(--gradient-gold)", boxShadow: "var(--shadow-gold)" }}
       >
-        <div className="relative h-full w-full rounded-full overflow-hidden" style={{ background: "var(--wine)" }}>
+        <div
+          className="relative h-full w-full rounded-full overflow-hidden"
+          style={{ background: "var(--wine)" }}
+        >
           <svg
             viewBox="-100 -100 200 200"
             className="h-full w-full transition-transform"
@@ -92,7 +95,14 @@ export function Roulette({ spinning, targetIndex, onRest }: Props) {
                 </g>
               );
             })}
-            <circle cx="0" cy="0" r="14" fill="oklch(0.82 0.16 85)" stroke="oklch(0.3 0.1 10)" strokeWidth="1.5" />
+            <circle
+              cx="0"
+              cy="0"
+              r="14"
+              fill="oklch(0.82 0.16 85)"
+              stroke="oklch(0.3 0.1 10)"
+              strokeWidth="1.5"
+            />
             <text x="0" y="0" textAnchor="middle" dominantBaseline="central" fontSize="14">
               ❤
             </text>
