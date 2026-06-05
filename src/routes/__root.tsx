@@ -21,7 +21,6 @@ function NotFoundComponent() {
         <p className="mt-2 text-sm text-muted-foreground">
           Essa página não existe ou foi removida.
         </p>
-
         <div className="mt-6">
           <Link
             to="/"
@@ -50,11 +49,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           A página não carregou
         </h1>
-
         <p className="mt-2 text-sm text-muted-foreground">
-          Alguma coisa deu errado. Tente atualizar a página ou voltar para o início.
+          Alguma coisa deu errado. Tente atualizar a página.
         </p>
-
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -65,7 +62,6 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           >
             Tentar novamente
           </button>
-
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
@@ -83,7 +79,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-
       { title: "Roleta do Casal" },
       {
         name: "description",
@@ -93,7 +88,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "author",
         content: "Gleybson Raylan",
       },
-
       {
         property: "og:title",
         content: "Roleta do Casal",
@@ -106,13 +100,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         property: "og:type",
         content: "website",
       },
-
       {
         name: "twitter:card",
         content: "summary",
       },
     ],
-
     links: [
       {
         rel: "stylesheet",
@@ -133,7 +125,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
   }),
-
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -146,7 +137,6 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-
       <body suppressHydrationWarning>
         {children}
         <Scripts />
